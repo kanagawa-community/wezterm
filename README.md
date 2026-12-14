@@ -2,7 +2,7 @@
 
 <h3>Kanagawa for <a href="https://wezterm.org/">WezTerm</a></h3>
 <p>A community-maintained theme inspired by Hokusai's <em>The Great Wave off Kanagawa</em>.</p>
-<p>Using the <a href="https://github.com/rebelot/kanagawa.nvim">Kanagawa palette</a> by <a href="https://github.com/rebelot">Tommaso Laurenzi (rebelot)</a>.</p>
+<p>It uses the <a href="https://github.com/rebelot/kanagawa.nvim">Kanagawa palette</a> by <a href="https://github.com/rebelot">Tommaso Laurenzi (rebelot)</a>.</p>
 
 <!-- Wave accents: carpYellow, crystalBlue, autumnRed. Lotus accents: lotusYellow, lotusBlue4, lotusRed. -->
 <p>
@@ -151,11 +151,12 @@ config.colors = {
 | `fancy`     | boolean? | `true`   | Color the fancy tab bar: `config.window_frame` and `config.colors.tab_bar`. |
 
 The fancy tab bar (`use_fancy_tab_bar`, WezTerm's default) reads neither its
-titlebar nor its tab colors from the color scheme: the titlebar comes from
-`config.window_frame` and the tabs from `config.colors.tab_bar`. So
+titlebar nor its tab colors from the color scheme. The titlebar comes from
+`config.window_frame`, and the tabs come from `config.colors.tab_bar`. Thus
 `apply_to_config` also merges the scheme's titlebar colors
-(`kanagawa.window_frame(scheme)`) into `config.window_frame`, keeping your
-font, and its `tab_bar` into `config.colors.tab_bar`, where your own keys win.
+(`kanagawa.window_frame(scheme)`) into `config.window_frame` and keeps your
+font. It also merges the scheme's `tab_bar` into `config.colors.tab_bar`, where
+your own keys win.
 Pass `fancy = false` to skip both.
 
 ### TOML themes and the fancy tab bar
@@ -199,7 +200,7 @@ config.color_scheme = "Kanagawa Dragon"
 ```
 
 `overrides` changes keys in each scheme. `scheme_overrides` changes keys in one
-scheme. When both change the same key, `scheme_overrides` is used.
+scheme. When both change the same key, `scheme_overrides` wins.
 
 ```lua
 kanagawa.register(config, {
@@ -317,8 +318,8 @@ change the base preset tables.
 `apply_to_config()` adds the scheme to `config.color_schemes` and sets
 `config.color_scheme`. WezTerm applies `color_scheme` first and `colors` after
 it. Thus a key in `config.colors` replaces the same key of the scheme. For the
-fancy tab bar it also sets `config.window_frame` and `config.colors.tab_bar`;
-see `fancy` above.
+fancy tab bar it also sets `config.window_frame` and `config.colors.tab_bar`.
+See `fancy` above.
 
 ## API
 

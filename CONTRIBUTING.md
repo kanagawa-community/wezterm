@@ -61,6 +61,6 @@ bash <(curl -fsSL https://raw.githubusercontent.com/kanagawa-community/.github/m
 
 It fetches the shared capture scripts from the
 [.github repository](https://github.com/kanagawa-community/.github).
-`scripts/window.sh` holds the part for this port and needs wezterm, fastfetch, eza. See the
+`scripts/window.sh` holds the part for this port and needs wezterm, fastfetch, and eza. See the
 [preview standard](https://github.com/kanagawa-community/.github/blob/main/docs/PREVIEWS.md#capturing-application-windows)
 for the rest.
