@@ -168,7 +168,8 @@ end
 
 ---The scheme tab bar `apply_to_config` last wrote into each config: on a second
 ---call only keys that differ from it count as the user's own.
--- shortcut: a user key set to exactly the old scheme's value is dropped on re-apply; track user keys separately if that matters.
+-- shortcut: a user key set to exactly the old scheme's value is dropped on
+-- re-apply; track user keys separately if that matters.
 ---@type table<table, table>
 local applied_tab_bar = setmetatable({}, { __mode = "k" })
 
