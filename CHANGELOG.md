@@ -1,6 +1,28 @@
 # Changelog
 
-## [1.2.0](https://github.com/kanagawa-community/wezterm/compare/1.1.1..1.2.0) - 2026-11-15
+## [1.2.1](https://github.com/kanagawa-community/wezterm/compare/1.2.0..1.2.1) - 2026-12-14
+
+### Bug Fixes
+
+- replace the tab bar on a second apply, repair lint CI (#11) - ([5fd3fa9](https://github.com/kanagawa-community/wezterm/commit/5fd3fa9fbc32858592cd42c5e45fb6194ad17ace)) - [@sravioli](https://github.com/sravioli)
+- replace the tab bar colours on a second apply_to_config - ([d0484a5](https://github.com/kanagawa-community/wezterm/commit/d0484a503a6fd2636e2d2f6e1e55833f41d253f9)) - [@sravioli](https://github.com/sravioli)
+
+### Documentation
+
+- add minit.lua for reproducing bugs (#9) - ([f19325e](https://github.com/kanagawa-community/wezterm/commit/f19325e227dd01add06d78d6c8f1c62c62902c88)) - [@sravioli](https://github.com/sravioli)
+- add minit.lua for reproducing bugs - ([ae21bc4](https://github.com/kanagawa-community/wezterm/commit/ae21bc45bea99a40a143ebd169a7837034ecdea7)) - [@sravioli](https://github.com/sravioli)
+
+### Continuous Integration
+
+- install selene from its release binary and pin stylua - ([4a66248](https://github.com/kanagawa-community/wezterm/commit/4a66248e5c19b08e2c173a94028aadd0299d687e)) - [@sravioli](https://github.com/sravioli)
+
+### Style
+
+- wrap a comment over the line limit - ([850417d](https://github.com/kanagawa-community/wezterm/commit/850417d06ae5d6b0a438725cbe630d93c973ab57)) - [@sravioli](https://github.com/sravioli)
+
+---
+
+## [1.2.0](https://github.com/kanagawa-community/wezterm/compare/1.1.1..1.2.0) - 2026-11-16
 
 ### Features
 
