@@ -146,6 +146,32 @@ local function deep_merge(dst, src)
   return dst
 end
 
+---Keys of `cur` whose values differ from `base`, recursively.
+---@param cur table
+---@param base table
+---@return table
+local function deep_diff(cur, base)
+  local out = {}
+  for k, v in pairs(cur) do
+    local b = base[k]
+    if type(v) == "table" and type(b) == "table" then
+      local d = deep_diff(v, b)
+      if next(d) ~= nil then
+        out[k] = d
+      end
+    elseif v ~= b then
+      out[k] = v
+    end
+  end
+  return out
+end
+
+---The scheme tab bar `apply_to_config` last wrote into each config: on a second
+---call only keys that differ from it count as the user's own.
+-- shortcut: a user key set to exactly the old scheme's value is dropped on re-apply; track user keys separately if that matters.
+---@type table<table, table>
+local applied_tab_bar = setmetatable({}, { __mode = "k" })
+
 -- ---------------------------------------------------------------------------
 -- Internal: scheme name validation
 -- ---------------------------------------------------------------------------
@@ -368,9 +394,11 @@ function M.apply_to_config(config, opts)
     local colors = config.colors or {}
     local tab_bar = deep_clone(resolved.scheme.tab_bar)
     if colors.tab_bar then
-      deep_merge(tab_bar, colors.tab_bar)
+      local written = applied_tab_bar[config]
+      deep_merge(tab_bar, written and deep_diff(colors.tab_bar, written) or colors.tab_bar)
     end
     colors.tab_bar = tab_bar
+    applied_tab_bar[config] = deep_clone(resolved.scheme.tab_bar)
     config.colors = colors
   end
 end

@@ -304,6 +304,27 @@ describe("apply_to_config", function()
     assert.equal(api.wave.tab_bar.background, config.colors.tab_bar.background)
   end)
 
+  it("replaces its own tab bar when applied a second time", function()
+    local config = {}
+    api.apply_to_config(config, { scheme = "wave" })
+    api.apply_to_config(config, { scheme = "lotus" })
+    assert.is_true(deep_equal(api.lotus.tab_bar, config.colors.tab_bar))
+  end)
+
+  it("keeps the user's tab_bar keys across a second apply", function()
+    local config = { colors = { tab_bar = { active_tab = { bg_color = "#111111" } } } }
+    api.apply_to_config(config, { scheme = "wave" })
+    config.colors.tab_bar.background = "#222222"
+    api.apply_to_config(config, { scheme = "lotus" })
+    assert.equal("#111111", config.colors.tab_bar.active_tab.bg_color)
+    assert.equal("#222222", config.colors.tab_bar.background)
+    assert.equal(api.lotus.tab_bar.active_tab.fg_color, config.colors.tab_bar.active_tab.fg_color)
+    assert.equal(
+      api.lotus.tab_bar.inactive_tab.bg_color,
+      config.colors.tab_bar.inactive_tab.bg_color
+    )
+  end)
+
   it("does not touch config.colors with fancy = false", function()
     local config = { colors = { custom_key = "#abcdef" } }
     api.apply_to_config(config, { fancy = false })
